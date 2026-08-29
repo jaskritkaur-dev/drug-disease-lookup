@@ -88,14 +88,14 @@ git clone https://github.com/jaskritkaur-dev/drug-disease-lookup.git
 
 ## Screenshots
 
+### Main Page
+
+![Main Page Screenshot](screenshots/screenshot1.png)
+
 ### Drug Search
 
-![main page Screenshot](screenshots/screenshot1.png)
+![Drug Search Screenshot](screenshots/screenshot2.png)
 
 ### Disease Search
 
-![drug search Screenshot](screenshots/screenshot2.png)
-
-### Mobile View
-
-![disease search screenshot](screenshot/screenshot3.png)
+![Disease Search Screenshot](screenshots/screenshot3.png)
