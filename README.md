@@ -85,6 +85,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/jaskritkaur-dev/drug-disease-lookup.git
+```
 
 ## Screenshots
 
