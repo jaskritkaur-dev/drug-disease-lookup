@@ -99,4 +99,4 @@ git clone https://github.com/jaskritkaur-dev/drug-disease-lookup.git
 
 ### Disease Search
 
-![Disease Search Screenshot](screenshots/screenshot3.png)
+![Disease Search Screenshot](screenshots/screenshot4.png)
