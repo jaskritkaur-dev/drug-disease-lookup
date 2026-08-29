@@ -210,95 +210,152 @@ function SearchBar() {
         }
     }
     return (
-        <section>
-            <h1>Find a Drug or Disease</h1>
-            <div>
-                <button
-                    type="button"
-                    className={searchType === "drug" ? "active" : ""}
-                    onClick={() => {
-                        setSearchType("drug");
-                        setSearchTerm("");
-                        setDrug(null);
-                        setDiseases([]);
-                        setMessage("");
-                        setDiseaseDetails(null);
-                        setDrugDetails(null);
-                        setSuggestions([]);
-                        setShowSuggestions(false);
-                    }}
-                >
-                    Drug
-                </button>
+        <section className="search-section">
 
-                <button
-                    type="button"
-                    className={searchType === "disease" ? "active" : ""}
-                    onClick={() => {
-                        setSearchType("disease");
-                        setSearchTerm("");
-                        setDrug(null);
-                        setDiseases([]);
-                        setMessage("");
-                        setDiseaseDetails(null);
-                        setDrugDetails(null);
-                        setSuggestions([]);
-                        setShowSuggestions(false);
-                    }}
-                >
-                    Disease
-                </button>
+            {/* HERO */}
+            <div className="hero-content">
+                <div className="hero-eyebrow">
+                    Trusted Medical Information
+                </div>
+
+                <h1>
+                    Search drugs and diseases
+                    <span> with confidence.</span>
+                </h1>
+
+                <p className="hero-description">
+                    Explore drug terminology, official label information,
+                    disease details, and trusted medical resources from
+                    reliable healthcare sources.
+                </p>
             </div>
-            <input
-                type="text"
-                placeholder={
-                    searchType === "drug"
-                        ? "Search a drug..."
-                        : "Search a disease..."
-                }
-                value={searchTerm}
-                onChange={handleInputChange}
-                onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                        handleSearch();
-                    }
-                }}
 
-            />
-            {showSuggestions && suggestions.length > 0 && (
-                <ul>
-                    {suggestions.map((suggestion) => (
-                        <li key={suggestion.id}>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setSearchTerm(suggestion.name);
-                                    setSuggestions([]);
-                                    setShowSuggestions(false);
-                                }}
-                            >
-                                {suggestion.name}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-            )}
-            <button
-                type="button"
-                onClick={handleSearch}
-                disabled={loading}
-            >
-                {loading ? "Searching..." : "Search"}
-            </button>
-            <button
-                type="button" onClick={handleClear}>Clear</button>
+
+            {/* SEARCH PANEL */}
+            <div className="search-panel">
+
+                {/* DRUG / DISEASE TOGGLE */}
+                <div className="search-type-toggle">
+
+                    <button
+                        type="button"
+                        className={`search-type-button ${searchType === "drug" ? "active" : ""
+                            }`}
+                        onClick={() => {
+                            setSearchType("drug");
+                            setSearchTerm("");
+                            setDrug(null);
+                            setDiseases([]);
+                            setMessage("");
+                            setDiseaseDetails(null);
+                            setDrugDetails(null);
+                            setSuggestions([]);
+                            setShowSuggestions(false);
+                        }}
+                    >
+                        Drug
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`search-type-button ${searchType === "disease" ? "active" : ""
+                            }`}
+                        onClick={() => {
+                            setSearchType("disease");
+                            setSearchTerm("");
+                            setDrug(null);
+                            setDiseases([]);
+                            setMessage("");
+                            setDiseaseDetails(null);
+                            setDrugDetails(null);
+                            setSuggestions([]);
+                            setShowSuggestions(false);
+                        }}
+                    >
+                        Disease
+                    </button>
+
+                </div>
+
+
+                {/* SEARCH CONTROLS */}
+                <div className="search-controls">
+
+                    <div className="search-input-wrapper">
+
+                        <input
+                            className="search-input"
+                            type="text"
+                            placeholder={
+                                searchType === "drug"
+                                    ? "Search for a drug, e.g. paracetamol"
+                                    : "Search for a disease, e.g. diabetes"
+                            }
+                            value={searchTerm}
+                            onChange={handleInputChange}
+                            onKeyDown={(event) => {
+                                if (event.key === "Enter") {
+                                    handleSearch();
+                                }
+                            }}
+                        />
+
+                        {/* AUTOCOMPLETE */}
+                        {showSuggestions && suggestions.length > 0 && (
+                            <ul className="suggestions-list">
+                                {suggestions.map((suggestion) => (
+                                    <li
+                                        className="suggestion-item"
+                                        key={suggestion.id}
+                                    >
+                                        <button
+                                            className="suggestion-button"
+                                            type="button"
+                                            onClick={() => {
+                                                setSearchTerm(suggestion.name);
+                                                setSuggestions([]);
+                                                setShowSuggestions(false);
+                                            }}
+                                        >
+                                            {suggestion.name}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
+                    </div>
+
+
+                    <button
+                        className="search-button"
+                        type="button"
+                        onClick={handleSearch}
+                        disabled={loading}
+                    >
+                        {loading ? "Searching..." : "Search"}
+                    </button>
+
+                    <button
+                        className="clear-button"
+                        type="button"
+                        onClick={handleClear}
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
             {lastSearch && (
-                <div>
+                <div className="last-search">
                     <p>
-                        Last search: {lastSearch.term} ({lastSearch.type})
+                        Last search: <strong>{lastSearch.term}</strong> ({lastSearch.type})
                     </p>
 
                     <button
+                        className="restore-button"
                         type="button"
                         onClick={() => {
                             setSearchType(lastSearch.type);
@@ -311,64 +368,103 @@ function SearchBar() {
                     </button>
                 </div>
             )}
-            {recentSearches.length > 0 && (
-                <div>
-                    <h3>Recent Searches</h3>
-                    <button
-                        type="button"
-                        onClick={clearRecentSearches}
-                    >
-                        Clear History
-                    </button>
+            {(recentSearches.length > 0 || favorites.length > 0) && (
+                <div className="utility-grid">
 
-                    <ul>
-                        {recentSearches.map((item) => (
-                            <li key={`${item.type}-${item.term}`}>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setSearchType(item.type);
-                                        setSearchTerm(item.term);
-                                        setDrug(null);
-                                        setDrugDetails(null);
-                                        setDiseases([]);
-                                        setDiseaseDetails(null);
-                                        setMessage("");
-                                        setSuggestions([]);
-                                        setShowSuggestions(false);
-                                    }}
-                                >
-                                    {item.term} ({item.type})
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )}
-            {favorites.length > 0 && (
-                <div>
-                    <h3>Saved Items</h3>
-
-                    <ul>
-                        {favorites.map((item) => (
-                            <li key={`${item.type}-${item.id}`}>
-                                {item.name} ({item.type})
+                    {recentSearches.length > 0 && (
+                        <div className="utility-card">
+                            <div className="utility-card-header">
+                                <h3>Recent Searches</h3>
 
                                 <button
+                                    className="clear-history-button"
                                     type="button"
-                                    onClick={() => removeFavorite(item)}
+                                    onClick={clearRecentSearches}
                                 >
-                                    Remove
+                                    Clear History
                                 </button>
-                            </li>
-                        ))}
-                    </ul>
+                            </div>
+
+                            <ul className="utility-list">
+                                {recentSearches.map((item) => (
+                                    <li key={`${item.type}-${item.term}`}>
+                                        <button
+                                            className="recent-search-button"
+                                            type="button"
+                                            onClick={() => {
+                                                setSearchType(item.type);
+                                                setSearchTerm(item.term);
+                                                setDrug(null);
+                                                setDrugDetails(null);
+                                                setDiseases([]);
+                                                setDiseaseDetails(null);
+                                                setMessage("");
+                                                setSuggestions([]);
+                                                setShowSuggestions(false);
+                                            }}
+                                        >
+                                            <span>{item.term}</span>
+
+                                            <span className="item-type-badge">
+                                                {item.type}
+                                            </span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {favorites.length > 0 && (
+                        <div className="utility-card">
+                            <div className="utility-card-header">
+                                <h3>Saved Items</h3>
+                            </div>
+
+                            <ul className="utility-list">
+                                {favorites.map((item) => (
+                                    <li
+                                        className="saved-item"
+                                        key={`${item.type}-${item.id}`}
+                                    >
+                                        <div className="saved-item-info">
+                                            <p className="saved-item-name">
+                                                {item.name}
+                                            </p>
+
+                                            <span className="item-type-badge">
+                                                {item.type}
+                                            </span>
+                                        </div>
+
+                                        <button
+                                            className="remove-button"
+                                            type="button"
+                                            onClick={() => removeFavorite(item)}
+                                        >
+                                            Remove
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
                 </div>
             )}
+            {message && (
+                <p className="status-message">
+                    {message}
+                </p>
+            )}
 
-            {message && <p>{message}</p>}
             {message === "Something went wrong. Please try again." && (
-                <button onClick={handleSearch} disabled={loading}>
+                <button
+                    className="retry-button"
+                    type="button"
+                    onClick={handleSearch}
+                    disabled={loading}
+                >
                     Retry
                 </button>
             )}
