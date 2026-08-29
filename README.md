@@ -1,16 +1,87 @@
-# React + Vite
+# Drug & Disease Lookup
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern healthcare information web app built with React that allows users to search for drugs and diseases using trusted public medical data sources.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+https://drug-disease-lookup.vercel.app
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Search for drugs using RxNorm
+- View RxCUI, terminology details, and related brand names
+- View detailed drug label information from openFDA
+- Search for diseases using NLM Clinical Tables
+- View ICD-10 codes
+- Load detailed disease information from MedlinePlus
+- Disease autocomplete suggestions
+- Save favorite drugs and diseases
+- Recent searches with localStorage persistence
+- Restore last search
+- Copy drug and disease information
+- Loading, error, and no-result states
+- Responsive design for mobile, tablet, and desktop
+- Medical disclaimer and source attribution
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- JavaScript
+- Vite
+- HTML
+- CSS
+- Fetch API
+- localStorage
+- Vercel
+
+## APIs Used
+
+### RxNorm
+Used for drug terminology, RxCUI identifiers, and related brand concepts.
+
+### openFDA
+Used for drug label information including:
+
+- Generic name
+- Brand name
+- Manufacturer
+- Route
+- Product type
+- Active ingredient
+- Purpose
+- Uses
+- Warnings
+- Dosage and administration
+
+### NLM Clinical Tables
+Used for disease and condition search results along with ICD-10 codes.
+
+### MedlinePlus Connect
+Used to provide trusted health information for selected disease conditions.
+
+## What I Learned
+
+This project helped me practice:
+
+- React components
+- State management with `useState`
+- Side effects with `useEffect`
+- Props
+- Conditional rendering
+- Event handling
+- Async/await
+- Fetching and combining data from multiple APIs
+- Error handling
+- Optional chaining
+- Array methods such as `map`, `filter`, `find`, and `some`
+- localStorage
+- Responsive CSS
+- Git and GitHub workflow
+- Production deployment with Vercel
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/jaskritkaur-dev/drug-disease-lookup.git
