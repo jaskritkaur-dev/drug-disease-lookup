@@ -85,3 +85,17 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/jaskritkaur-dev/drug-disease-lookup.git
+
+## Screenshots
+
+### Drug Search
+
+![main page Screenshot](screenshots/screenshot1.png)
+
+### Disease Search
+
+![drug search Screenshot](screenshots/screenshot2.png)
+
+### Mobile View
+
+![disease search screenshot](screenshot/screenshot3.png)
